@@ -1,0 +1,139 @@
+[gd_scene load_steps=13 format=3 uid="uid://does87oa8py00"]
+
+[ext_resource type="Script" path="res://script/paint_board.gd" id="1_yldt6"]
+[ext_resource type="Texture2D" uid="uid://dbqs1shky0t46" path="res://assets/bg.png" id="2_w3uwr"]
+[ext_resource type="Texture2D" uid="uid://dtysmqbb0d3hf" path="res://assets/circle.png" id="3_62puy"]
+[ext_resource type="Script" path="res://script/start.gd" id="3_gnnxt"]
+[ext_resource type="Script" path="res://script/anchor_l.gd" id="4_f661l"]
+[ext_resource type="Script" path="res://script/anchor_r.gd" id="5_3vwg5"]
+[ext_resource type="Script" path="res://script/checkpoints_holder.gd" id="6_qsedt"]
+[ext_resource type="PackedScene" uid="uid://jr0opcypw682" path="res://checkpoints/Checkpoint_tri.tscn" id="7_jqbr4"]
+[ext_resource type="PackedScene" uid="uid://krcuqeq5fvn3" path="res://checkpoints/checkpoint_circle.tscn" id="9_wuxuo"]
+[ext_resource type="PackedScene" uid="uid://bj1jqnlo1fwwq" path="res://checkpoints/checkpoint_rect.tscn" id="10_xuybj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4sks1"]
+radius = 124.84
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n0vmt"]
+radius = 135.06
+
+[node name="PaintBoard2" type="Node2D"]
+script = ExtResource("1_yldt6")
+
+[node name="Pen" type="Line2D" parent="."]
+z_index = 1
+
+[node name="Board" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(290.5, 485.5)
+scale = Vector2(3.70968, 2.21233)
+texture = ExtResource("2_w3uwr")
+
+[node name="Start" type="Sprite2D" parent="."]
+position = Vector2(290, 601)
+rotation = 1.5708
+scale = Vector2(0.368787, 0.368787)
+texture = ExtResource("3_62puy")
+script = ExtResource("3_gnnxt")
+
+[node name="Area2D" type="Area2D" parent="Start"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Start/Area2D"]
+position = Vector2(-0.000145897, 5.42328)
+shape = SubResource("CircleShape2D_4sks1")
+
+[node name="End" type="Sprite2D" parent="."]
+position = Vector2(287, 394)
+rotation = -1.5708
+scale = Vector2(0.369, 0.369)
+texture = ExtResource("3_62puy")
+
+[node name="Area2D" type="Area2D" parent="End"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="End/Area2D"]
+position = Vector2(5.42006, -2.71001)
+shape = SubResource("CircleShape2D_n0vmt")
+
+[node name="AnchorL" type="Node2D" parent="."]
+position = Vector2(565, 735)
+script = ExtResource("4_f661l")
+type = 1
+
+[node name="BrokenL" type="Sprite2D" parent="AnchorL"]
+position = Vector2(5, -413)
+
+[node name="AnchorR" type="Node2D" parent="."]
+position = Vector2(268, 410)
+script = ExtResource("5_3vwg5")
+type = 1
+
+[node name="BrokenR" type="Sprite2D" parent="AnchorR"]
+position = Vector2(311, -82)
+
+[node name="CheckpointsHolder" type="Node2D" parent="."]
+script = ExtResource("6_qsedt")
+
+[node name="CheckpointTri" parent="CheckpointsHolder" instance=ExtResource("7_jqbr4")]
+position = Vector2(264, 286)
+scale = Vector2(0.332031, 0.332031)
+
+[node name="CheckpointCircle" parent="CheckpointsHolder" instance=ExtResource("9_wuxuo")]
+position = Vector2(291, 493)
+scale = Vector2(0.369, 0.369)
+
+[node name="CheckpointCircle3" parent="CheckpointsHolder" instance=ExtResource("9_wuxuo")]
+position = Vector2(336, 187)
+scale = Vector2(0.369, 0.369)
+
+[node name="CheckpointTri2" parent="CheckpointsHolder" instance=ExtResource("7_jqbr4")]
+position = Vector2(626, 177)
+rotation = 1.5708
+scale = Vector2(0.332031, 0.332031)
+
+[node name="CheckpointTri3" parent="CheckpointsHolder" instance=ExtResource("7_jqbr4")]
+position = Vector2(543, 177)
+rotation = -1.5708
+scale = Vector2(0.332031, 0.332031)
+
+[node name="CheckpointCircle4" parent="CheckpointsHolder" instance=ExtResource("9_wuxuo")]
+position = Vector2(738, 187)
+scale = Vector2(0.369, 0.369)
+
+[node name="CheckpointRect" parent="CheckpointsHolder" instance=ExtResource("10_xuybj")]
+position = Vector2(869, 186)
+scale = Vector2(0.417969, 0.417969)
+
+[node name="CheckpointTri4" parent="CheckpointsHolder" instance=ExtResource("7_jqbr4")]
+position = Vector2(885, 290)
+scale = Vector2(0.332031, 0.332031)
+
+[node name="CheckpointTri5" parent="CheckpointsHolder" instance=ExtResource("7_jqbr4")]
+position = Vector2(888, 375)
+rotation = 3.14159
+scale = Vector2(0.332031, 0.332031)
+
+[node name="CheckpointCircle5" parent="CheckpointsHolder" instance=ExtResource("9_wuxuo")]
+position = Vector2(889, 462)
+scale = Vector2(0.369, 0.369)
+
+[node name="CheckpointRect2" parent="CheckpointsHolder" instance=ExtResource("10_xuybj")]
+position = Vector2(986, 527)
+scale = Vector2(0.417969, 0.417969)
+
+[node name="CheckpointRect3" parent="CheckpointsHolder" instance=ExtResource("10_xuybj")]
+position = Vector2(985, 389)
+scale = Vector2(0.417969, 0.417969)
+
+[node name="CheckpointRect4" parent="CheckpointsHolder" instance=ExtResource("10_xuybj")]
+position = Vector2(785, 524)
+scale = Vector2(0.417969, 0.417969)
+
+[node name="CheckpointRect5" parent="CheckpointsHolder" instance=ExtResource("10_xuybj")]
+position = Vector2(781, 386)
+scale = Vector2(0.417969, 0.417969)
+
+[node name="Decoration" type="Node2D" parent="."]
+
+[connection signal="do_anim" from="." to="AnchorL" method="on_do_anim"]
+[connection signal="do_anim" from="." to="AnchorR" method="on_do_anim"]
+[connection signal="finish" from="." to="." method="on_finish"]

@@ -1,0 +1,117 @@
+[gd_scene load_steps=14 format=3 uid="uid://cjeljuhhc6kki"]
+
+[ext_resource type="Script" path="res://script/paint_board.gd" id="1_2cyly"]
+[ext_resource type="Texture2D" uid="uid://dtysmqbb0d3hf" path="res://assets/circle.png" id="1_m1b03"]
+[ext_resource type="Script" path="res://script/start.gd" id="2_8f646"]
+[ext_resource type="Texture2D" uid="uid://dbqs1shky0t46" path="res://assets/bg.png" id="2_p47tp"]
+[ext_resource type="Script" path="res://script/anchor_l.gd" id="3_uh68b"]
+[ext_resource type="Script" path="res://script/anchor_r.gd" id="5_mhpa8"]
+[ext_resource type="Script" path="res://script/checkpoints_holder.gd" id="6_74mcy"]
+[ext_resource type="PackedScene" uid="uid://krcuqeq5fvn3" path="res://checkpoints/checkpoint_circle.tscn" id="7_8vi27"]
+[ext_resource type="Texture2D" uid="uid://ce0ycwoty1pt" path="res://assets/cursor.png" id="9_mi1i8"]
+[ext_resource type="Texture2D" uid="uid://db1i1o3q1d73m" path="res://assets/triange.png" id="9_pjt4b"]
+[ext_resource type="Texture2D" uid="uid://s5h27mr27qw8" path="res://assets/square.png" id="10_2jchr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4sks1"]
+radius = 126.643
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n0vmt"]
+radius = 142.937
+
+[node name="PaintBoard" type="Node2D"]
+script = ExtResource("1_2cyly")
+
+[node name="Pen" type="Line2D" parent="."]
+z_index = 1
+position = Vector2(-6.10352e-05, 0)
+
+[node name="Board" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(588.5, 325)
+scale = Vector2(7.8129, 4.73973)
+texture = ExtResource("2_p47tp")
+
+[node name="Start" type="Sprite2D" parent="."]
+position = Vector2(429, 159)
+rotation = 1.5708
+scale = Vector2(0.552734, 0.552734)
+texture = ExtResource("1_m1b03")
+script = ExtResource("2_8f646")
+
+[node name="Area2D" type="Area2D" parent="Start"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Start/Area2D"]
+position = Vector2(0, 1.15633e-05)
+shape = SubResource("CircleShape2D_4sks1")
+
+[node name="End" type="Sprite2D" parent="."]
+position = Vector2(422, 551)
+rotation = -1.5708
+scale = Vector2(0.552734, 0.552734)
+texture = ExtResource("1_m1b03")
+
+[node name="Area2D" type="Area2D" parent="End"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="End/Area2D"]
+position = Vector2(1.80921, -1.08698e-05)
+shape = SubResource("CircleShape2D_n0vmt")
+
+[node name="AnchorL" type="Node2D" parent="."]
+position = Vector2(1230, 331)
+script = ExtResource("3_uh68b")
+
+[node name="BrokenL" type="Sprite2D" parent="AnchorL"]
+position = Vector2(-651, -5)
+
+[node name="AnchorR" type="Node2D" parent="."]
+position = Vector2(-89, 334)
+script = ExtResource("5_mhpa8")
+
+[node name="BrokenR" type="Sprite2D" parent="AnchorR"]
+position = Vector2(664, -3)
+
+[node name="CheckpointsHolder" type="Node2D" parent="."]
+script = ExtResource("6_74mcy")
+
+[node name="CheckpointCircle" parent="CheckpointsHolder" instance=ExtResource("7_8vi27")]
+position = Vector2(420, 330)
+scale = Vector2(0.5, 0.477)
+
+[node name="Decoration" type="Node2D" parent="."]
+
+[node name="Sprite2D3" type="Sprite2D" parent="Decoration"]
+position = Vector2(947, 157)
+scale = Vector2(1.96687, 1.96687)
+texture = ExtResource("9_mi1i8")
+
+[node name="Label2" type="Label" parent="Decoration"]
+offset_left = 201.0
+offset_top = 222.0
+offset_right = 1107.0
+offset_bottom = 441.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 160
+text = "Ｔ　　　Ｚ"
+
+[node name="Label" type="Label" parent="Decoration"]
+offset_left = 51.0
+offset_top = 47.0
+offset_right = 957.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 160
+text = "ＦＲ　Ｍ　Ａ"
+
+[node name="Sprite2D" type="Sprite2D" parent="Decoration"]
+position = Vector2(568, 548)
+scale = Vector2(0.587891, 0.54927)
+texture = ExtResource("9_pjt4b")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Decoration"]
+position = Vector2(723, 556)
+scale = Vector2(0.484375, 0.484375)
+texture = ExtResource("10_2jchr")
+
+[connection signal="do_anim" from="." to="AnchorL" method="on_do_anim"]
+[connection signal="do_anim" from="." to="AnchorR" method="on_do_anim"]
+[connection signal="finish" from="." to="." method="on_finish"]

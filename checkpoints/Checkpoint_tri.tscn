@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://jr0opcypw682"]
+
+[ext_resource type="Texture2D" uid="uid://db1i1o3q1d73m" path="res://assets/triange.png" id="1_4niia"]
+[ext_resource type="Script" path="res://checkpoints/checkpoint_tri.gd" id="2_rsan7"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_s2lun"]
+a = Vector2(-0.814465, -128.36)
+b = Vector2(1.20056, 136.413)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_fxn0v"]
+a = Vector2(5.18224, -129.764)
+b = Vector2(3.57029, 129.192)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_nyypc"]
+a = Vector2(-117, 2)
+b = Vector2(122, 2)
+
+[node name="CheckpointTri" type="Sprite2D"]
+texture = ExtResource("1_4niia")
+script = ExtResource("2_rsan7")
+
+[node name="E1" type="Area2D" parent="."]
+rotation = -0.471239
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E1"]
+position = Vector2(53.8974, 28.5844)
+shape = SubResource("SegmentShape2D_s2lun")
+
+[node name="E2" type="Area2D" parent="."]
+rotation = 0.471239
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E2"]
+position = Vector2(-55.5922, 28.6264)
+shape = SubResource("SegmentShape2D_fxn0v")
+
+[node name="E3" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="E3"]
+position = Vector2(0, 119)
+shape = SubResource("SegmentShape2D_nyypc")

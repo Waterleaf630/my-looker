@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvohmk83ne0n6"]
+
+[ext_resource type="PackedScene" uid="uid://d3bw5hdfa8b2o" path="res://paint_board.tscn" id="1_t3w4a"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(578, 328)
+
+[node name="PaintBoard" parent="." instance=ExtResource("1_t3w4a")]
